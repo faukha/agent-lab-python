@@ -26,7 +26,13 @@ target-version = "py313"
 line-length = 88
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W"]
+select = ["E", "F", "I", "N", "W", "ANN"]
+# ANN101/ANN102 (self/cls annotations) deprecated in newer ruff; ANN401 bans `Any`
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: skip return-type and argument annotations for fixtures/test methods
+"tests/**" = ["ANN"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
